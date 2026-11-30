@@ -61,34 +61,42 @@ export const productCaseDetails = {
     outcome: t('Primero el contexto. Después, una acción revisable.', 'Context first. Then, a reviewable action.'),
   },
   'naval-campaigns': {
-    mobileTitle: t('Tu agenda comercial, contigo.', 'Your commercial calendar, with you.'),
-    mobileCopy: t('Consulta la agenda, prepara mensajes y revisa campañas de WhatsApp y correo desde el celular.', 'Check the calendar, prepare messages and review WhatsApp and email campaigns from your phone.'),
     gallery: [
-      ['/case-pia-workspace.webp', t('Espacio real de campaña con una solicitud escrita al asistente.', 'Actual campaign workspace with a request entered in the assistant.')],
-      ['/case-pia-preview-desktop.webp', t('Vista previa de WhatsApp con un borrador de ejemplo editado en la app.', 'WhatsApp preview with an example draft edited in the app.')],
-      ['/case-pia-brief-mobile.webp', t('Brief de campaña', 'Campaign brief'), 'mobile'],
-      ['/case-pia-preview-mobile.webp', t('Revisión de WhatsApp', 'WhatsApp review'), 'mobile'],
-      ['/case-pia-agenda-mobile.png', t('Agenda comercial', 'Commercial calendar'), 'mobile'],
+      ['/case-pia-agenda-v2.png', t('Agenda y seguimiento comercial', 'Sales calendar and follow-up')],
+      ['/case-pia-clients-v2.png', t('Clientes y contexto comercial', 'Customers and sales context')],
+      ['/case-pia-campaign-v2.png', t('Campañas para WhatsApp y correo', 'Campaigns for WhatsApp and email')],
+      ['/case-pia-quotes-v2.png', t('Cotizaciones y propuestas comerciales', 'Quotes and sales proposals')],
     ],
-    capabilities: t([
-      {value:'BRIEF',label:'Contactos y segmentación',note:'Excel reúne clientes, segmentos y datos para dirigir cada campaña.'},
-      {value:'IA',label:'Propuestas con contexto',note:'Texto e imágenes con catálogo, referencias y documentos aprobados.'},
-      {value:'EDIT',label:'WhatsApp y Outlook',note:'Mensajes y campañas por WhatsApp Business API y correo de Outlook.'},
-      {value:'PLAN',label:'Calendario comercial',note:'Actividades, campañas y fechas de seguimiento en una agenda compartida.'}
+    screenNotes: t([
+      'Organiza visitas, reuniones, tareas y seguimientos en una agenda compartida. Filtra por responsable, tipo de actividad y estado para saber qué debe hacer el equipo y cuándo.',
+      'Busca y filtra clientes, consulta su información y conserva la trazabilidad comercial. El CRM conecta propuestas, cotizaciones y próximos pasos para dar continuidad a cada oportunidad.',
+      'Conectado a WhatsApp Business API y correo de Microsoft 365. Prepara campañas por canal o para ambos, con contactos autorizados, catálogo y documentos. El equipo revisa el contenido antes de aprobar y programar.',
+      'Prepara cotizaciones con clientes, productos y precios por presentación. Revisa cantidades, descuentos e IVA, descarga el documento y define el próximo seguimiento.'
     ], [
-      {value:'BRIEF',label:'Contacts and segmentation',note:'Excel brings together customers, segments and data for targeting each campaign.'},
-      {value:'AI',label:'Contextual proposals',note:'Text and images grounded in catalog, references and approved documents.'},
-      {value:'EDIT',label:'WhatsApp and Outlook',note:'Messages and campaigns through WhatsApp Business API and Outlook email.'},
-      {value:'PLAN',label:'Commercial calendar',note:'Activities, campaigns and follow-up dates in a shared calendar.'}
+      'Organize visits, meetings, tasks and follow-ups in a shared calendar. Filter by owner, activity type and status so the team knows what to do and when.',
+      'Find and filter customers, consult their information and keep a sales history. The CRM connects proposals, quotes and next steps to keep every opportunity moving.',
+      'Connected to WhatsApp Business API and Microsoft 365 email. Prepare campaigns for either channel or both using authorized contacts, the catalog and documents. The team reviews content before approval and scheduling.',
+      'Prepare quotes with customers, products and prices by package size. Review quantities, discounts and tax, download the document and define the next follow-up.'
+    ]),
+    capabilities: t([
+      {value:'CRM',label:'Clientes y cotizaciones',note:'Directorio, propuestas, precios por presentación y documentos comerciales.'},
+      {value:'IA',label:'Contenido con contexto',note:'Campañas apoyadas en el catálogo oficial, adjuntos y biblioteca del equipo.'},
+      {value:'PLAN',label:'Agenda compartida',note:'Actividades, responsables, estados y próximos seguimientos.'},
+      {value:'OK',label:'Revisión antes de actuar',note:'Edición y aprobación por canal antes de programar las campañas.'}
+    ], [
+      {value:'CRM',label:'Customers and quotes',note:'Directory, proposals, prices by package size and sales documents.'},
+      {value:'AI',label:'Content with context',note:'Campaigns grounded in the official catalog, attachments and team library.'},
+      {value:'PLAN',label:'Shared calendar',note:'Activities, owners, statuses and upcoming follow-ups.'},
+      {value:'OK',label:'Review before action',note:'Editing and approval per channel before campaign scheduling.'}
     ]),
     accent: '#c6bd80', dark: '#172723', role: 'Product Design · AI Experience · Full-stack',
     story: [
-      t(['EL RETO', 'Coordinar toda la actividad comercial.', 'Reunir contactos, campañas, visitas y seguimiento para que el equipo sepa qué hacer, cuándo y por qué canal.'], ['THE CHALLENGE', 'Coordinate the entire sales workflow.', 'Bring together contacts, campaigns, visits and follow-up so the team knows what to do, when and through which channel.']),
-      t(['EL PRODUCTO', 'Una agenda comercial conectada.', 'Conecta Excel de Microsoft 365, Outlook y WhatsApp con una agenda para preparar contenido con IA y organizar campañas.'], ['THE PRODUCT', 'A connected commercial calendar.', 'Connects Microsoft 365 Excel, Outlook and WhatsApp with a calendar for preparing AI-assisted content and organizing campaigns.']),
-      t(['EL CONTROL', 'Del mensaje al seguimiento.', 'El equipo revisa los mensajes, programa las campañas y consulta las respuestas para continuar cada conversación.'], ['THE CONTROL', 'From message to follow-up.', 'The team reviews messages, schedules campaigns and checks replies to continue each conversation.']),
+      t(['EL RETO', 'Dar continuidad a cada oportunidad.', 'Unir clientes, propuestas, contenido y seguimiento para que la actividad comercial no quede repartida entre herramientas.'], ['THE CHALLENGE', 'Keep every opportunity moving.', 'Bring customers, proposals, content and follow-up together so sales work is not scattered across tools.']),
+      t(['EL PRODUCTO', 'Un espacio comercial con IA.', 'CRM, cotizaciones y agenda conviven con un asistente que prepara campañas de WhatsApp y correo a partir del catálogo y la biblioteca.'], ['THE PRODUCT', 'An AI-assisted sales workspace.', 'CRM, quotes and a calendar work alongside an assistant that prepares WhatsApp and email campaigns using the catalog and library.']),
+      t(['EL CONTROL', 'El equipo decide el siguiente paso.', 'El contenido se revisa por canal; las aprobaciones, permisos de contacto y conexiones de envío determinan qué puede programarse y ejecutarse.'], ['THE CONTROL', 'The team decides the next step.', 'Content is reviewed per channel; approvals, contact permissions and delivery connections determine what can be scheduled and executed.']),
     ],
-    journey: t(['Organizar la audiencia', 'Preparar la campaña', 'Revisar y programar', 'Enviar y dar seguimiento'], ['Organize the audience', 'Prepare the campaign', 'Review and schedule', 'Send and follow up']),
-    outcome: t('Toda la actividad comercial en una agenda.', 'The entire sales workflow in one calendar.'),
+    journey: t(['Consultar el contexto', 'Preparar la campaña', 'Revisar y aprobar', 'Dar seguimiento'], ['Check the context', 'Prepare the campaign', 'Review and approve', 'Follow up']),
+    outcome: t('Clientes, campañas y seguimiento en un mismo lugar.', 'Customers, campaigns and follow-up in one place.'),
   },
   'sophia-portfolio': {
     accent: '#b0a1bf', dark: '#2a2530', role: 'Product Design · Web Experience',

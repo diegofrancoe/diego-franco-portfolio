@@ -1,4 +1,4 @@
-import { LuArrowRight, LuHammer, LuClipboardList, LuSearch, LuShieldCheck, LuWorkflow } from 'react-icons/lu';
+import { LuMail, LuArrowRight, LuHammer, LuClipboardList, LuSearch, LuShieldCheck, LuWorkflow } from 'react-icons/lu';
 import { BsOpenai } from 'react-icons/bs';
 import { SiNodedotjs, SiWhatsapp, SiReact } from 'react-icons/si';
 import CenizaWebIntegrations from "./CenizaWebIntegrations";
@@ -180,7 +180,20 @@ export function ProductPage({ product, language, navigate, contactHref, commerce
           <p>{value(product.summary, language)}</p>
         </header>
         {gallery.length > 0 && <div className="agent-device-stage ceniza-site-stage">
-          <div className="ceniza-site-desktop">{gallery.filter(([, , device]) => device !== 'mobile').map(renderShot)}</div>
+          {product.id === 'naval-campaigns' ? <div className="pia-screen-story">
+            <p className="pia-demo-note">{es ? 'Interfaz real · Datos de demostración · Sin envíos' : 'Actual interface · Demo data · No messages sent'}</p>
+            <div className="pia-channel-summary" aria-label={es ? 'Canales conectados' : 'Connected channels'}>
+              <article><SiWhatsapp aria-hidden="true"/><div><h3>WhatsApp Business API</h3><p>{es ? 'Campañas y bandeja de conversaciones para continuar el contacto con los clientes.' : 'Campaigns and a conversation inbox to keep customer communication moving.'}</p></div></article>
+              <article><LuMail aria-hidden="true"/><div><h3>Outlook · Microsoft 365</h3><p>{es ? 'Correo integrado: conversaciones, respuestas, borradores y documentos adjuntos.' : 'Integrated email: conversations, replies, drafts and document attachments.'}</p></div></article>
+            </div>
+            <ol className="ceniza-crm-flow-grid pia-screen-grid">{gallery.map((shot, index) => <li className="ceniza-crm-flow-card" key={shot[0]}>
+              <button type="button" className="ceniza-crm-flow-screen" aria-label={(es ? 'Ampliar captura: ' : 'Enlarge screenshot: ') + value(shot[1], language)} onClick={() => setZoom({src: shot[0], caption: value(shot[1], language)})}>
+                <img src={shot[0]} alt={value(shot[1], language)} width="1280" height="720" loading="lazy" decoding="async" />
+              </button>
+              <span className="ceniza-crm-laptop-base" aria-hidden="true" />
+              <div className="ceniza-crm-flow-caption"><span>{String(index + 1).padStart(2, '0')}</span><div><strong>{value(shot[1], language)}</strong><small>{value(profile.screenNotes, language)[index]}</small></div></div>
+            </li>)}</ol>
+          </div> : <div className="ceniza-site-desktop">{gallery.filter(([, , device]) => device !== 'mobile').map(renderShot)}</div>}
           {website && capabilityCards}
           {mobileShots.length > 0 && <div className="ceniza-site-mobile">
             <div>
