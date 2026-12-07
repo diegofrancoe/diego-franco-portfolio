@@ -26,3 +26,7 @@ npm run build
 </details>
 
 <p align="center"><strong>Production:</strong> https://www.diegofrancoe.com/</p>
+
+## Cloud development
+
+See [CLOUD.md](CLOUD.md) for the consolidated branch, browser setup, private configuration and verification steps.

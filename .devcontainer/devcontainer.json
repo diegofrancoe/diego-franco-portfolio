@@ -1,0 +1,14 @@
+{
+  "name": "diego-franco-portfolio",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:24-bookworm",
+  "forwardPorts": [
+    5173
+  ],
+  "portsAttributes": {
+    "5173": {
+      "label": "diego-franco-portfolio",
+      "onAutoForward": "notify"
+    }
+  },
+  "postCreateCommand": "npm ci --no-audit --no-fund"
+}
