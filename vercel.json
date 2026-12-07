@@ -49,8 +49,6 @@
     }
   ],
   "git": {
-    "deploymentEnabled": {
-      "sync/cloud-2026-12-06": false
-    }
+    "deploymentEnabled": false
   }
 }
